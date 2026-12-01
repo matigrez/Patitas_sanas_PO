@@ -60,6 +60,10 @@ public class Perro extends Mascota implements Vacunable{ ;
             throw new IllegalArgumentException("Tamaño nulo.");
         }
     }
+    @Override
+    public int getCostoServicio() {
+        return calcularPrecio(getTamano());
+    }
 
     @Override
     public boolean isVacunable() {
@@ -76,5 +80,6 @@ public class Perro extends Mascota implements Vacunable{ ;
         getVacunas().add(nombreVacuna);
 
     }
+
 
 }

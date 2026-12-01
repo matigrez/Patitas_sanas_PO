@@ -106,14 +106,11 @@ public abstract class Mascota implements Vacunable {
     }
     return"";
     }
-
-
-
-
-
     public ArrayList<String> getVacunas() {
         return vacunas;
     }
-
     public abstract int calcularPrecio(String condicional);
+    public abstract int getCostoServicio();
 }
+
+

@@ -56,6 +56,10 @@ public class Gato extends Mascota implements Vacunable{
             throw new IllegalArgumentException("Estilo de vida nulo.");
         }
     }
+    @Override
+    public int getCostoServicio() {
+        return calcularPrecio(getEstiloVida());
+    }
 
     @Override
     public boolean isVacunable() {

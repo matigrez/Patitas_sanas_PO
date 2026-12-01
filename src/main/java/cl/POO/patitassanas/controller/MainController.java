@@ -54,9 +54,10 @@ public class MainController{
         colCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         colEspecie.setCellValueFactory(new PropertyValueFactory<>("especie"));
         colMascota.setCellValueFactory(new PropertyValueFactory<>("nombre"));
-        colTutor.setCellValueFactory(new PropertyValueFactory<>("nombreTutor"));
+        colTutor.setCellValueFactory(new PropertyValueFactory<>("tutorNombre"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estadoClinico"));
-        colCosto.setCellValueFactory(new PropertyValueFactory<>("costoServicio"));
+        colCosto.setCellValueFactory(new PropertyValueFactory<>("calcularPrecio"));
+
 
         // 3. Filtro de la tabla para buscar
         txtBuscar.textProperty().addListener((obs, anterior, actual) -> filtrarTabla());
@@ -92,7 +93,7 @@ public class MainController{
         }
 
         try {
-            //repository.eliminar(seleccionada.getCodigo());
+            repository.eliminar(seleccionada.getCodigo());
             cargarTabla();
             mostrarMensaje("Mascota eliminada con exito!");
         } catch (PersistenciaException e) {
@@ -102,7 +103,7 @@ public class MainController{
     // actualiza la tabla
     private void cargarTabla() {
         try {
-            //listaCompleta = repository.obtenerTodos();
+            listaCompleta = repository.obtenerTodos();
             filtrarTabla();
         } catch (PersistenciaException e) {
             mostrarMensaje("Error al cargar datos: " + e.getMessage());
