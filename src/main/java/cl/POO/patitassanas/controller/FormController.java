@@ -4,12 +4,13 @@ import cl.POO.patitassanas.model.Gato;
 import cl.POO.patitassanas.model.Mascota;
 import cl.POO.patitassanas.model.Perro;
 import cl.POO.patitassanas.model.Tutor;
+import cl.POO.patitassanas.repository.MascotaRepository;
+import cl.POO.patitassanas.repository.PersistenciaException;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
-
-import java.util.ArrayList;
+import javafx.stage.Stage;
 
 public class FormController {
 
@@ -38,6 +39,7 @@ public class FormController {
     @FXML private Label lblError;
     private Mascota mascotaRegistrada;
     private Tutor tutorRegistrado;
+    private MascotaRepository repository = new MascotaRepository();
 
     @FXML
     public void initialize(){
@@ -52,6 +54,7 @@ public class FormController {
         txtNombreVacuna.setDisable(true);
         lblError.setText("");
     }
+
 
     @FXML
     private void actualizarBox() {
@@ -174,14 +177,21 @@ public class FormController {
                 tutor.agregarMascotas(gato);
                 this.tutorRegistrado = tutor;
                 this.mascotaRegistrada = gato;
-            }else{
-                throw new IllegalArgumentException("Especie no puede estar nula");
-            }
 
-        } catch (IllegalArgumentException e) {
+            }
+            else {
+                throw new IllegalArgumentException("Especie no puede estar nula");
+            }repository.guardar (mascotaRegistrada);
+            Stage stage = (Stage) btnGuardar.getScene().getWindow();
+            stage.close();
+            } catch (IllegalArgumentException | PersistenciaException e) {
             lblError.setText(e.getMessage());
+
         }
+
     }
+
+
 
     public int calcularMeses(){
         try {
@@ -191,6 +201,7 @@ public class FormController {
             throw new IllegalArgumentException("Los meses deben estar entre 0 y 360.");
         }
     }
+
 
     public double calcularPeso(){
         try {
