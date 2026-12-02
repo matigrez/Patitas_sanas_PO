@@ -5,6 +5,7 @@ import cl.POO.patitassanas.model.Mascota;
 import cl.POO.patitassanas.model.Perro;
 import cl.POO.patitassanas.repository.MascotaRepository;
 import cl.POO.patitassanas.repository.PersistenciaException;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -56,7 +57,18 @@ public class MainController{
         colMascota.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colTutor.setCellValueFactory(new PropertyValueFactory<>("tutorNombre"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estadoClinico"));
-        colCosto.setCellValueFactory(new PropertyValueFactory<>("calcularPrecio"));
+        colCosto.setCellValueFactory(cellData -> {
+            Mascota mascota = cellData.getValue();
+            double precio = 0;
+
+            if (mascota instanceof Perro) {
+                precio = mascota.calcularPrecio(((Perro) mascota).getTamano());
+            } else if (mascota instanceof Gato) {
+                precio = mascota.calcularPrecio(((Gato) mascota).getEstiloVida());
+            }
+
+            return new SimpleObjectProperty<>(precio);
+        });
 
 
         // 3. Filtro de la tabla para buscar
