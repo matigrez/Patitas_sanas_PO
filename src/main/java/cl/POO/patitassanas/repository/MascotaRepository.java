@@ -64,6 +64,7 @@ public class MascotaRepository {
         throw new PersistenciaException("No se encontró la mascota con código " + mascota.getCodigo());
     }
 
+
     public void eliminar(String codigo) throws PersistenciaException {
         boolean eliminado = mascotas.removeIf(m -> m.getCodigo().equalsIgnoreCase(codigo));
         if (!eliminado) {

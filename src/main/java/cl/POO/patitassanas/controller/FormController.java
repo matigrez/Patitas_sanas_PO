@@ -68,7 +68,6 @@ public class FormController {
         txtNombreVacuna.setDisable(!chkVacunable.isSelected());
     }
 
-
     @FXML
     public void registrar(){
         lblError.setText("");
