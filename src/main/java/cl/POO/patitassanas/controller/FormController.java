@@ -6,6 +6,7 @@ import cl.POO.patitassanas.model.Perro;
 import cl.POO.patitassanas.model.Tutor;
 import cl.POO.patitassanas.repository.MascotaRepository;
 import cl.POO.patitassanas.repository.PersistenciaException;
+import cl.POO.patitassanas.model.ValidacionException;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -45,7 +46,7 @@ public class FormController {
     @FXML
     public void initialize(){
         cmbEspecie.setItems(FXCollections.observableArrayList("Perro", "Gato"));
-        cmbEstado.setItems(FXCollections.observableArrayList("Ingresado", "En Consulta", "En Observacion", "Alta Medica"));
+        cmbEstado.setItems(FXCollections.observableArrayList("Ingresado", "En consulta", "En observacion", "Alta medica"));
         cmbTamanoPerro.setItems(FXCollections.observableArrayList("Pequeño","Mediano","Grande"));
         cmbNivelAd.setItems(FXCollections.observableArrayList("Basico","Intermedio","Avanzado"));
         cmbTipoPelaje.setItems(FXCollections.observableArrayList("Corto","Regular","Largo"));
@@ -127,7 +128,7 @@ public class FormController {
                 lblError.setText("La especie es obligatorio");
                 return;
             }
-            if(especie.equals("Perro")){
+            if(especie.equals("Perro")) {
                 String tamano = cmbTamanoPerro.getValue();
                 if (tamano == null || tamano.isBlank()) {
                     lblError.setText("El tamano es obligatorio");
@@ -138,7 +139,21 @@ public class FormController {
                     lblError.setText("La casilla Adiestramiento es obligatoria");
                     return;
                 }
-                Perro perro = new Perro(codigo, especie, nombreMascota,meses,peso,estado,tutor,tamano,adiestramiento);
+                Perro perro;
+                if (mascotaEditar instanceof Perro p) {
+                    p.setTutor(tutor);
+                    p.setNombre(nombreMascota);
+                    p.setMeses(meses);
+                    p.setPeso(peso);
+                    p.setEstadoClinico(estado);
+                    p.setTamano(tamano);
+                    p.setAdiestramiento(adiestramiento);
+                    p.getVacunas().clear();
+                    p.setVacunable(false);
+                    perro = p;
+                }else {
+                    perro = new Perro(codigo, especie, nombreMascota, meses, peso, estado, tutor, tamano, adiestramiento);
+                }
                 if(chkVacunable.isSelected()){
                     perro.setVacunable(chkVacunable.isSelected());
                     String nombreVacuna = txtNombreVacuna.getText().trim();
@@ -164,7 +179,21 @@ public class FormController {
                     lblError.setText("La casilla estilo de vida es obligatoria");
                     return;
                 }
-                Gato gato = new Gato(codigo, especie, nombreMascota,meses,peso,estado,tutor,estiloVida,pelaje);
+                Gato gato;
+                if (mascotaEditar instanceof Gato g) {
+                    g.setTutor(tutor);
+                    g.setNombre(nombreMascota);
+                    g.setMeses(meses);
+                    g.setPeso(peso);
+                    g.setEstadoClinico(estado);
+                    g.setEstiloVida(estiloVida);
+                    g.setPelaje(pelaje);
+                    g.getVacunas().clear();
+                    g.setVacunable(false);
+                    gato = g;
+                }else {
+                    gato = new Gato(codigo, especie, nombreMascota, meses, peso, estado, tutor, estiloVida, pelaje);
+                }
                 if(chkVacunable.isSelected()){
                     gato.setVacunable(chkVacunable.isSelected());
                     String nombreVacuna = txtNombreVacuna.getText().trim();
@@ -181,10 +210,15 @@ public class FormController {
             }
             else {
                 throw new IllegalArgumentException("Especie no puede estar nula");
-            }repository.guardar (mascotaRegistrada);
+            }
+            if(mascotaEditar != null) {
+                repository.actualizar(mascotaRegistrada);
+            }else {
+                repository.guardar(mascotaRegistrada);
+            }
             Stage stage = (Stage) btnGuardar.getScene().getWindow();
             stage.close();
-            } catch (IllegalArgumentException | PersistenciaException e) {
+            } catch (ValidacionException | IllegalArgumentException| PersistenciaException e) {
             lblError.setText(e.getMessage());
 
         }

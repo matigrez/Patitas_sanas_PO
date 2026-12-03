@@ -1,8 +1,9 @@
 package cl.POO.patitassanas.model;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class Perro extends Mascota implements Vacunable{ ;
+public class Perro extends Mascota { ;
     private static final int costoBase = 20000;
     private String tamano;
     private String adiestramiento;
@@ -12,7 +13,7 @@ public class Perro extends Mascota implements Vacunable{ ;
         super(codigo, especie, nombre, meses, peso, estadoClinico,tutor);
         setTamano(tamano);
         setAdiestramiento(adiestramiento);
-        setVacuna(vacuna);
+        this.vacuna = false;
     }
 
 
@@ -22,8 +23,8 @@ public class Perro extends Mascota implements Vacunable{ ;
     }
 
     public void setTamano(String tamano) {
-        if(tamano == null || tamano.isEmpty()){
-            throw new IllegalArgumentException("El tamaño no debe ser nulo.");
+        if(tamano == null || tamano.isBlank()){
+            throw new ValidacionException("El tamaño no debe ser nulo.");
         }
         this.tamano = tamano.trim();
     }
@@ -35,17 +36,9 @@ public class Perro extends Mascota implements Vacunable{ ;
 
     public void setAdiestramiento(String adiestramiento) {
         if(adiestramiento == null || adiestramiento.isEmpty()){
-            throw new IllegalArgumentException("El adiestramiento no debe ser nulo.");
+            throw new ValidacionException("El adiestramiento no debe ser nulo.");
         }
         this.adiestramiento = adiestramiento.trim();
-    }
-
-    public boolean isVacuna() {
-        return vacuna;
-    }
-
-    public void setVacuna(boolean vacuna) {
-        this.vacuna = vacuna;
     }
 
     @Override
@@ -77,8 +70,14 @@ public class Perro extends Mascota implements Vacunable{ ;
 
     @Override
     public void aplicarVacuna(String nombreVacuna) {
-        getVacunas().add(nombreVacuna);
+        if (nombreVacuna == null || nombreVacuna.isBlank()){
+            throw new ValidacionException("El nombre de la vacuna no debe ser nulo.");
+        }
+        getVacunas().add(nombreVacuna.trim());
 
+    }
+    public String obtenerProximoControl(){
+        return vacuna ? LocalDate.now().plusMonths(12).toString() : "Sin calendario";
     }
 
 

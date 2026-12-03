@@ -69,8 +69,8 @@ public class Tutor {
             throw new ValidacionException("El correo no debe ser nulo.");
         }
         String c = correo.trim();
-        if (!c.matches("^[\\\\w.-]+@[\\\\w.-]+\\\\.[a-zA-Z]{2,}$")) {
-            throw new ValidacionException("El corre es invalido.");
+        if (!c.matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
+            throw new ValidacionException("El Correo es invalido.");
         }
         this.correo = c;
     }
@@ -84,7 +84,7 @@ public class Tutor {
             throw new ValidacionException("El numero no debe ser nulo.");
         }
         String tel = numero.trim();
-        if (!tel.matches("^\\\\d{9}$")) {
+        if (!tel.matches("^\\d{9}$")) {
             throw new ValidacionException("El numero debe tener 9 digitos.");
         }
         this.numero = tel;
@@ -104,7 +104,7 @@ public class Tutor {
         }
         boolean yaexiste = mascotas.stream().anyMatch(m -> m.getCodigo().equalsIgnoreCase(mascota.getCodigo()));
         if (!yaexiste && mascotas.size() < 4){
-            throw new ValidacionException("el tutor alcanz el maximo de mascotas");
+            throw new ValidacionException("El tutor alcanzo el maximo de mascotas");
         }
         if (!yaexiste)
             mascotas.add(mascota);

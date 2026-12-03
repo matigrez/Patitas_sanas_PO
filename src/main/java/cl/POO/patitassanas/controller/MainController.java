@@ -166,7 +166,7 @@ public class MainController{
             Scene scene = new Scene(loader.load());
 
             FormController controller = loader.getController();
-            controller.inicializarDatos(repository, mascotaEditar); // <-- Descomentada
+            controller.inicializarDatos(repository, mascotaEditar);
 
             Stage stage = new Stage();
             stage.setTitle(mascotaEditar == null ? "Nueva Mascota" : "Editar Mascota");

@@ -1,8 +1,10 @@
 package cl.POO.patitassanas.model;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
-public class Gato extends Mascota implements Vacunable{
+public class Gato extends Mascota {
     public static final String especie = "Gato";
     private static final int costoBase = 18000;
     private String estiloVida;
@@ -13,7 +15,7 @@ public class Gato extends Mascota implements Vacunable{
         super(codigo,especie, nombre, meses, peso, estadoClinico,tutor);
         setEstiloVida(estiloVida);
         setPelaje(pelaje);
-        setVacuna(vacuna);
+        this.vacuna = false;
     }
 
     public String getEstiloVida() {
@@ -22,7 +24,7 @@ public class Gato extends Mascota implements Vacunable{
 
     public void setEstiloVida(String estiloVida) {
         if(estiloVida == null || estiloVida.isEmpty()){
-            throw new IllegalArgumentException("El estilo de vida no debe ser nulo.");
+            throw new ValidacionException("El estilo de vida no debe ser nulo.");
         }
         this.estiloVida = estiloVida.trim();
     }
@@ -33,19 +35,10 @@ public class Gato extends Mascota implements Vacunable{
 
     public void setPelaje(String pelaje) {
         if(pelaje == null || pelaje.isEmpty()){
-            throw new IllegalArgumentException("El pelaje no debe ser nulo.");
+            throw new ValidacionException("El pelaje no debe ser nulo.");
         }
         this.pelaje = pelaje.trim();
     }
-
-    public boolean isVacuna() {
-        return vacuna;
-    }
-
-    public void setVacuna(boolean vacuna) {
-        this.vacuna = vacuna;
-    }
-
     @Override
     public int calcularPrecio(String estiloVida) {
         if (estiloVida.equals("Outdoor")){
@@ -53,7 +46,7 @@ public class Gato extends Mascota implements Vacunable{
         } else if (estiloVida.equals("Indoor")) {
             return costoBase;
         }else {
-            throw new IllegalArgumentException("Estilo de vida nulo.");
+            throw new ValidacionException("Estilo de vida nulo.");
         }
     }
     @Override
@@ -73,7 +66,13 @@ public class Gato extends Mascota implements Vacunable{
 
     @Override
     public void aplicarVacuna(String nombreVacuna) {
-        getVacunas().add(nombreVacuna);
-
+        if (nombreVacuna == null || nombreVacuna.isBlank()){
+            throw new ValidacionException("El nombre de la vacuna no debe ser nulo.");
+        }
+        getVacunas().add(nombreVacuna.trim());
+    }
+    public String obtenerProximoControl(){
+        return LocalDate.now().plusMonths(6).toString();
     }
 }
+
