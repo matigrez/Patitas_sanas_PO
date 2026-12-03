@@ -72,7 +72,6 @@ public class MascotaRepository {
         }
     }
 
-
     public List<Mascota> obtenerTodos() throws PersistenciaException {
         return new ArrayList<>(mascotas);
     }
