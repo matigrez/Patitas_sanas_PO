@@ -103,7 +103,7 @@ public class Tutor {
             throw new ValidacionException("El mascota no debe ser nulo.");
         }
         boolean yaexiste = mascotas.stream().anyMatch(m -> m.getCodigo().equalsIgnoreCase(mascota.getCodigo()));
-        if (!yaexiste && mascotas.size() < 4){
+        if (!yaexiste && mascotas.size() > 4){
             throw new ValidacionException("El tutor alcanzo el maximo de mascotas");
         }
         if (!yaexiste)
