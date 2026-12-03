@@ -163,7 +163,7 @@ public class FormController {
                     lblError.setText("La casilla estilo de vida es obligatoria");
                     return;
                 }
-                Gato gato = new Gato(codigo, especie, nombreMascota,meses,peso,estado,tutor,pelaje,estiloVida);
+                Gato gato = new Gato(codigo, especie, nombreMascota,meses,peso,estado,tutor,estiloVida,pelaje);
                 if(chkVacunable.isSelected()){
                     gato.setVacunable(chkVacunable.isSelected());
                     String nombreVacuna = txtNombreVacuna.getText().trim();
