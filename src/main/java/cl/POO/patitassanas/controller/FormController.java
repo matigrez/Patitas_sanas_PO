@@ -40,6 +40,7 @@ public class FormController {
     private Mascota mascotaRegistrada;
     private Tutor tutorRegistrado;
     private MascotaRepository repository = new MascotaRepository();
+    private Mascota mascotaEditar;
 
     @FXML
     public void initialize(){
@@ -222,6 +223,52 @@ public class FormController {
             }
         } catch (PersistenciaException e) {
             lblError.setText(e.getMessage());
+        }
+    }
+
+    public void inicializarDatos(MascotaRepository repository, Mascota mascotaEditar) {
+        this.repository = repository;
+        this.mascotaEditar = mascotaEditar;
+
+        if (mascotaEditar != null) {
+            lblTituloFormulario.setText("Editar Mascota");
+
+            txtCodeficha.setText(mascotaEditar.getCodigo());
+            txtCodeficha.setEditable(false);
+
+            Tutor tutor = mascotaEditar.getTutor();
+            if (tutor != null) {
+                txtRutTutor.setText(tutor.getRut());
+                txtRutTutor.setEditable(false);
+                btnBuscarTutor.setDisable(true);
+
+                txtNombreTutor.setText(tutor.getNombre());
+                txtCorreo.setText(tutor.getCorreo());
+                txtTelefono.setText(tutor.getNumero());
+            }
+
+            txtNombremascota.setText(mascotaEditar.getNombre());
+            txtEdadmeses.setText(String.valueOf(mascotaEditar.getMeses()));
+            txtPeso.setText(String.valueOf(mascotaEditar.getPeso()));
+            cmbEstado.setValue(mascotaEditar.getEstadoClinico());
+            cmbEspecie.setValue(mascotaEditar.getEspecie());
+            cmbEspecie.setDisable(true);
+            actualizarBox();
+
+
+            if (mascotaEditar instanceof Perro perro) {
+                cmbTamanoPerro.setValue(perro.getTamano());
+                cmbNivelAd.setValue(perro.getAdiestramiento());
+            } else if (mascotaEditar instanceof Gato gato) {
+                cmbEstiloVida.setValue(gato.getEstiloVida());
+                cmbTipoPelaje.setValue(gato.getPelaje());
+            }
+
+            chkVacunable.setSelected(mascotaEditar.isVacunable());
+            actualizarTextField();
+            if (mascotaEditar.isVacunable() && mascotaEditar.getVacunas() != null && !mascotaEditar.getVacunas().isEmpty()) {
+                txtNombreVacuna.setText(mascotaEditar.getVacunas().get(0));
+            }
         }
     }
 
