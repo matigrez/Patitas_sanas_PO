@@ -51,6 +51,7 @@ public class FormController {
         cmbNivelAd.setItems(FXCollections.observableArrayList("Basico","Intermedio","Avanzado"));
         cmbTipoPelaje.setItems(FXCollections.observableArrayList("Corto","Regular","Largo"));
         cmbEstiloVida.setItems(FXCollections.observableArrayList("Outdoor","Indoor"));
+        txtCodeficha.setText("VET-");
         boxPerro.setDisable(true);
         boxGato.setDisable(true);
         txtNombreVacuna.setDisable(true);
