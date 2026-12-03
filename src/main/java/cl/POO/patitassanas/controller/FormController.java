@@ -274,7 +274,7 @@ public class FormController {
             if (tutor != null) {
                 txtRutTutor.setText(tutor.getRut());
                 txtRutTutor.setEditable(false);
-                btnBuscarTutor.setDisable(true);
+                actualizarText();
 
                 txtNombreTutor.setText(tutor.getNombre());
                 txtCorreo.setText(tutor.getCorreo());
@@ -304,6 +304,16 @@ public class FormController {
                 txtNombreVacuna.setText(mascotaEditar.getVacunas().get(0));
             }
         }
+    }
+
+    @FXML
+    public void actualizarText(){
+        txtRutTutor.setDisable(true);
+        txtCodeficha.setDisable(true);
+        btnBuscarTutor.setDisable(true);
+        txtNombreTutor.setDisable(true);
+        txtCorreo.setDisable(true);
+        txtTelefono.setDisable(true);
     }
 
     public int calcularMeses(){
