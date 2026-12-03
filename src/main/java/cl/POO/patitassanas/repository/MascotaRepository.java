@@ -315,6 +315,7 @@ public class MascotaRepository {
                     lista.add(mascota);
                 }
             }
+
         } catch (SQLException e) {
             throw new PersistenciaException("Error al listar las mascotas: " + e.getMessage());
         }
