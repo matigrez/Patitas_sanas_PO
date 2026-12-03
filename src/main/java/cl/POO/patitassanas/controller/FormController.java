@@ -191,7 +191,34 @@ public class FormController {
 
     }
 
+    @FXML
+    public void buscarTutor() {
+        lblError.setText("");
+        String rut = txtRutTutor.getText();
 
+        if (rut == null || rut.isBlank()) {
+            lblError.setText("Ingrese un RUT para buscar.");
+            txtRutTutor.requestFocus();
+            return;
+        }
+
+        try {
+            Tutor tutorEncontrado = repository.buscarTutorPorRut(rut);
+
+            if (tutorEncontrado != null) {
+                txtNombreTutor.setText(tutorEncontrado.getNombre());
+                txtCorreo.setText(tutorEncontrado.getCorreo());
+                txtTelefono.setText(tutorEncontrado.getNumero());
+            } else {
+                txtNombreTutor.clear();
+                txtCorreo.clear();
+                txtTelefono.clear();
+                lblError.setText("El tutor no está registrado en la base de datos.");
+            }
+        } catch (PersistenciaException e) {
+            lblError.setText(e.getMessage());
+        }
+    }
 
     public int calcularMeses(){
         try {
