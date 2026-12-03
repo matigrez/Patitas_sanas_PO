@@ -44,7 +44,7 @@
                </font>
             </Label>
             <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#registrar" prefWidth="100.0" text="Guardar Ficha" />
-            <Button fx:id="btnCancelar" mnemonicParsing="false" prefWidth="100.0" text="Cancelar" />
+            <Button fx:id="btnCancelar" mnemonicParsing="false" onAction="#cerrarForm" prefWidth="100.0" text="Cancelar" />
          </children>
       </HBox>
    </bottom>

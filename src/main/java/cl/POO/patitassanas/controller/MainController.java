@@ -166,10 +166,10 @@ public class MainController{
             Scene scene = new Scene(loader.load());
 
             FormController controller = loader.getController();
-            //controller.inicializarDatos(repository, mascotaEditar);
+            controller.inicializarDatos(repository, mascotaEditar); // <-- Descomentada
 
             Stage stage = new Stage();
-            stage.setTitle("Formulario Mascota");
+            stage.setTitle(mascotaEditar == null ? "Nueva Mascota" : "Editar Mascota");
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.setScene(scene);
             stage.showAndWait();
