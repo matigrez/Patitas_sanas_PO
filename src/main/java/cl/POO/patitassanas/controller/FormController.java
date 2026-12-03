@@ -191,6 +191,12 @@ public class FormController {
     }
 
     @FXML
+    public void cerrarForm(){
+        Stage stage = (Stage) btnCancelar.getScene().getWindow();
+        stage.close();
+    }
+
+    @FXML
     public void buscarTutor() {
         lblError.setText("");
         String rut = txtRutTutor.getText();
@@ -237,6 +243,8 @@ public class FormController {
             throw new IllegalArgumentException("El peso debe estar entre 0 y 100 Kg");
         }
     }
+
+
 
     public Tutor getTutorRegistrado(){
         return tutorRegistrado;
