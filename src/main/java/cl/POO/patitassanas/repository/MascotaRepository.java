@@ -305,8 +305,8 @@ public class MascotaRepository {
                 } else if ("Gato".equalsIgnoreCase(especie)) {
                     mascota = new Gato(
                             codigo, especie, nombreMascota, meses, peso, estado, tutor,
-                            rs.getString("pelaje"),
-                            rs.getString("estilo_vida")
+                            rs.getString("estilo_vida"),
+                            rs.getString("pelaje")
                     );
                 }
 
