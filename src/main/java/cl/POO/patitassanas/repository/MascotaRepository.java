@@ -155,7 +155,68 @@ public class MascotaRepository {
     }
 
     public List<Mascota> obtenerTodos() throws PersistenciaException {
-        return new ArrayList<>(mascotas);
+        List<Mascota> lista = new ArrayList<>();
+
+        String sql = """
+        SELECT m.codigo, m.especie, m.nombre AS nombre_mascota, m.meses, m.peso, 
+               m.estado_clinico, m.es_vacunable,
+               t.rut, t.nombre AS nombre_tutor, t.correo, t.numero,
+               p.tamano, p.adiestramiento,
+               g.estilo_vida, g.pelaje
+        FROM mascota m
+        INNER JOIN tutor t ON m.rut_tutor = t.rut
+        LEFT JOIN perro p ON m.codigo = p.codigo
+        LEFT JOIN gato g ON m.codigo = g.codigo
+    """;
+
+        try (Connection conn = ConexionBD.conectar(); 
+             PreparedStatement ps = conn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                // 1. Reconstruir el Tutor
+                Tutor tutor = new Tutor(
+                        rs.getString("rut"),
+                        rs.getString("nombre_tutor"),
+                        rs.getString("correo"),
+                        rs.getString("numero")
+                );
+
+                String codigo = rs.getString("codigo");
+                String especie = rs.getString("especie");
+                String nombreMascota = rs.getString("nombre_mascota");
+                int meses = rs.getInt("meses");
+                double peso = rs.getDouble("peso");
+                String estado = rs.getString("estado_clinico");
+                boolean esVacunable = rs.getBoolean("es_vacunable");
+
+                Mascota mascota = null;
+
+                // 2. Instanciar Perro o Gato según la especie
+                if ("Perro".equalsIgnoreCase(especie)) {
+                    mascota = new Perro(
+                            codigo, especie, nombreMascota, meses, peso, estado, tutor,
+                            rs.getString("tamano"),
+                            rs.getString("adiestramiento")
+                    );
+                } else if ("Gato".equalsIgnoreCase(especie)) {
+                    mascota = new Gato(
+                            codigo, especie, nombreMascota, meses, peso, estado, tutor,
+                            rs.getString("pelaje"),
+                            rs.getString("estilo_vida")
+                    );
+                }
+
+                if (mascota != null) {
+                    mascota.setVacunable(esVacunable);
+                    lista.add(mascota);
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al listar las mascotas: " + e.getMessage());
+        }
+
+        return lista;
     }
 }
 
